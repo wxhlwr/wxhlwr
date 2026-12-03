@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小程序</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 10vw, 6rem);
+      letter-spacing: 0.08em;
+      margin: 0 0 24px;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    button {
+      font-size: 1.1rem;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #4a4a7f;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page active" id="page1">
+    <h1>wxhlwr</h1>
+    <button onclick="showPage('page2')">下一页</button>
+  </div>
+
+  <div class="page" id="page2">
+    <h1>lwrxhw</h1>
+    <button onclick="showPage('page1')">返回上一页</button>
+  </div>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(function (p) {
+        p.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
